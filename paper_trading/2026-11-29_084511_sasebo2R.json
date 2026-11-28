@@ -1,0 +1,122 @@
+{
+  "prediction_batch_id": "2026-11-29T08:45:11+09:00_sasebo2R",
+  "prediction_locked_at": "2026-11-29T08:45:11+09:00",
+  "mode": "paper_trading_only",
+  "bet_type": "3連単",
+  "virtual_stake_per_ticket_yen": 100,
+  "model_status": "暫定ルール版。学習済み確率モデル、独立確率校正、期待値校正は未完了。過去CSVを読んだ学習済み予想ではない。",
+  "race": {
+    "venue": "佐世保",
+    "date": "2026-11-29",
+    "race": 2,
+    "event": "FII 佐世保ベースカップ 最終日 A級チャレンジ一般",
+    "start_time": "09:10",
+    "close_time": "09:05",
+    "odds_snapshot_time": "2026-11-29 08:42 JST",
+    "source": "https://keirin.kdreams.jp/sasebo/racedetail/8520261127030002/",
+    "odds_source": "https://keirin.kdreams.jp/sasebo/racedetail/8520261127030002/?pageType=odds",
+    "trifecta_pool_tickets": 33195,
+    "lineup": "7-1-4 / 5-3-2 / 6単騎",
+    "riders": [
+      {
+        "number": 1,
+        "name": "川本恵二",
+        "score": 73.13,
+        "style": "追",
+        "top3_rate_4m": 51.7,
+        "recent": "11/27予選4着、11/28選抜4着"
+      },
+      {
+        "number": 2,
+        "name": "石川一浩",
+        "score": 68.2,
+        "style": "追",
+        "top3_rate_4m": 33.3,
+        "recent": "11/27予選5着、11/28選抜3着"
+      },
+      {
+        "number": 3,
+        "name": "村松俊弥",
+        "score": 70.56,
+        "style": "追",
+        "top3_rate_4m": 29.1,
+        "recent": "11/27予選7着、11/28一般4着"
+      },
+      {
+        "number": 4,
+        "name": "竜門孝宗",
+        "score": 69.46,
+        "style": "追",
+        "top3_rate_4m": 42.3,
+        "recent": "11/27予選7着、11/28一般4着"
+      },
+      {
+        "number": 5,
+        "name": "星野京旺",
+        "score": 70.29,
+        "style": "逃",
+        "top3_rate_4m": 33.3,
+        "recent": "11/27予選4着、11/28選抜4着"
+      },
+      {
+        "number": 6,
+        "name": "清水広幸",
+        "score": 62.5,
+        "style": "追",
+        "top3_rate_4m": 0,
+        "recent": "11/27予選7着、11/28一般7着"
+      },
+      {
+        "number": 7,
+        "name": "井坂泰誓",
+        "score": 70.84,
+        "style": "両",
+        "top3_rate_4m": 45.4,
+        "recent": "11/27予選5着、11/28選抜7着"
+      }
+    ],
+    "conditions": {
+      "weather": "未取得",
+      "wind": "未取得",
+      "track": "未取得"
+    },
+    "models": {
+      "AI1_high_payout": {
+        "label": "高配当ハンター",
+        "tickets": [
+          {
+            "pick": "5-3-7",
+            "odds_snapshot": 114.7,
+            "stake_yen": 100,
+            "reason": "星野の自力発進から村松が続く別線決着を想定し、近畿本線の井坂が3着へ残る波乱シナリオ。114.7倍の高配当側を狙う。"
+          }
+        ]
+      },
+      "AI2_long_term_roi": {
+        "label": "回収率マスター",
+        "tickets": [
+          {
+            "pick": "1-7-4",
+            "odds_snapshot": 6.4,
+            "stake_yen": 100,
+            "reason": "7-1-4の近畿ラインを中心に、競走得点73.13・直近4か月3連対率51.7%の川本が番手差し、井坂と竜門が続く展開を評価。"
+          }
+        ]
+      }
+    }
+  },
+  "notes": [
+    "オッズは2026-11-29 08:42時点のKドリームス表示。締切時の確定オッズではない。",
+    "3連単発売票数33,195。早朝の市場薄による9999.9表示が多かった他場1Rとは区別して記録。",
+    "天候・風速・走路状態は事前取得できず未確認。",
+    "仮想購入のみ。実際の投票は行わない。"
+  ],
+  "settlement": {
+    "status": "pending",
+    "result": null,
+    "payout_per_100yen": null,
+    "hit": null,
+    "return_yen": null,
+    "profit_yen": null
+  }
+}
