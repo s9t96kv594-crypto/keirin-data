@@ -87,7 +87,8 @@
               "pick": "5-3-7",
               "odds_snapshot": 114.2,
               "stake_yen": 100,
-              "reason": "櫻木—長野の連係を軸に、別線の土井が3着へ流れ込む波乱シナリオ。114.2倍の中穴〜高配当を狙う。"
+              "reason": "櫻木—長野の連係を軸に、別線の土井が3着へ流れ込む波乱シナリオ。114.2倍の中穴〜高配当を狙う。",
+              "hit": false
             }
           ]
         },
@@ -98,10 +99,16 @@
               "pick": "1-4-7",
               "odds_snapshot": 19.3,
               "stake_yen": 100,
-              "reason": "岩原—宇根—土井の3車ライン。岩原の直近4か月勝率23.0%、宇根の競走得点84.03・3連対率50.0%を重視。"
+              "reason": "岩原—宇根—土井の3車ライン。岩原の直近4か月勝率23.0%、宇根の競走得点84.03・3連対率50.0%を重視。",
+              "hit": false
             }
           ]
         }
+      },
+      "result": {
+        "trifecta": "4-2-7",
+        "payout_per_100yen": 7570,
+        "source": "https://keirin.netkeiba.com/race/result/?race_id=202611287301"
       }
     },
     {
@@ -185,7 +192,8 @@
               "pick": "5-3-1",
               "odds_snapshot": 59.9,
               "stake_yen": 100,
-              "reason": "横田の先行力を軸に、単騎の竜門が2着へ割り込み、三木が3着に残る波乱シナリオ。"
+              "reason": "横田の先行力を軸に、単騎の竜門が2着へ割り込み、三木が3着に残る波乱シナリオ。",
+              "hit": false
             }
           ]
         },
@@ -196,10 +204,16 @@
               "pick": "1-5-7",
               "odds_snapshot": 8.8,
               "stake_yen": 100,
-              "reason": "三木の競走得点71.33と横田の先行力・直近4か月勝率25.0%を評価。5-1-7ラインの番手差しを想定。"
+              "reason": "三木の競走得点71.33と横田の先行力・直近4か月勝率25.0%を評価。5-1-7ラインの番手差しを想定。",
+              "hit": false
             }
           ]
         }
+      },
+      "result": {
+        "trifecta": "4-2-7",
+        "payout_per_100yen": 60690,
+        "source": "https://keirin.netkeiba.com/race/result/?race_id=202611288501"
       }
     }
   ],
@@ -208,5 +222,28 @@
     "オッズは各ページに表示されたスナップショット時刻の値で、締切時の確定オッズではない。",
     "AI①・AI②は暫定ルール版。学習済み確率モデルや期待値校正済みモデルではない。",
     "本バッチ以外の当日開催レースは未処理。締切後に遡って予想を作らない。"
+  ],
+  "settlement_checked_at": "2026-11-29T08:45:11+09:00",
+  "settlement_summary": {
+    "AI1_high_payout": {
+      "settled_races": 2,
+      "settled_tickets": 2,
+      "stake_yen": 200,
+      "return_yen": 0,
+      "profit_yen": -200,
+      "hit_count": 0
+    },
+    "AI2_long_term_roi": {
+      "settled_races": 2,
+      "settled_tickets": 2,
+      "stake_yen": 200,
+      "return_yen": 0,
+      "profit_yen": -200,
+      "hit_count": 0
+    }
+  },
+  "notes": [
+    "2026-11-29 reconciliation: Komatsushima 1R and Sasebo 1R results confirmed from netkeirin result pages. Both models missed both races.",
+    "Komatsushima 1R: 4-2-7, trifecta 7,570 yen per 100 yen. Sasebo 1R: 4-2-7, trifecta 60,690 yen per 100 yen."
   ]
 }
