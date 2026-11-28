@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-29",
+  "as_of": "2026-11-29T08:45:11+09:00",
+  "source": "https://keirin.kdreams.jp/kaisai/2026/11/29/",
+  "official_schedule": {
+    "venues": 5,
+    "total_races": 54,
+    "venue_race_counts": [
+      {
+        "venue": "平塚",
+        "races": 12,
+        "first_race_close": "11:12",
+        "first_race_status": "not_locked_market_snapshot_too_thin",
+        "odds_snapshot": "08:12",
+        "trifecta_pool_tickets": 640,
+        "reason": "多数の3連単組合せが9999.9。市場形成前のため見送り。"
+      },
+      {
+        "venue": "玉野",
+        "races": 12,
+        "first_race_close": "11:00",
+        "first_race_status": "not_locked_market_snapshot_too_thin",
+        "odds_snapshot": "08:12",
+        "trifecta_pool_tickets": 554,
+        "reason": "多数の3連単組合せが9999.9。市場形成前のため見送り。"
+      },
+      {
+        "venue": "奈良",
+        "races": 12,
+        "first_race_close": "15:40",
+        "first_race_status": "not_locked_market_snapshot_too_thin",
+        "odds_snapshot": "08:09",
+        "trifecta_pool_tickets": 62,
+        "reason": "3連単票数が62、組合せの多くが9999.9。"
+      },
+      {
+        "venue": "佐世保",
+        "races": 7,
+        "first_race_close": "08:45",
+        "first_race_status": "cutoff_passed_no_prediction",
+        "second_race_close": "09:05",
+        "second_race_status": "locked",
+        "locked_race": 2
+      },
+      {
+        "venue": "小倉",
+        "races": 11,
+        "first_race_close": "15:54",
+        "first_race_status": "not_locked_market_snapshot_too_thin",
+        "odds_snapshot": "08:12",
+        "trifecta_pool_tickets": 52,
+        "reason": "3連単票数が52、ほぼ全組合せが9999.9。"
+      }
+    ]
+  },
+  "locked_races": 1,
+  "not_locked_races": 53,
+  "breakdown": {
+    "cutoff_passed_without_prediction": 1,
+    "market_too_thin_not_locked": 4,
+    "not_yet_processed": 48
+  },
+  "current_locked_batch": "paper_trading/2026-11-29_084511_sasebo2R.json",
+  "missing_data": [
+    "当日天候",
+    "風速",
+    "走路状態",
+    "他場の締切前オッズの安定したスナップショット",
+    "残り48レースの出走表・ライン・オッズ精査"
+  ],
+  "note": "締切後のレースには遡及して予想を作らない。薄い市場で9999.9表示が多い場合は、推測オッズを置かず見送り。"
+}
