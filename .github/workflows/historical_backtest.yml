@@ -20,11 +20,13 @@ jobs:
       max-parallel: 1
       matrix:
         month:
+          - '2024-06'
+          - '2024-12'
           - '2025-06'
           - '2025-12'
           - '2026-04'
           - '2026-07'
-          - '2026-10'
+          - '2026-08'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,7 +37,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install model dependencies
-        run: python -m pip install --upgrade pip numpy pandas lightgbm
+        run: python -m pip install --upgrade pip numpy pandas scikit-learn lightgbm
 
       - name: Run chronological blind test
         env:
