@@ -3,12 +3,12 @@
 import sys, io as _io
 if hasattr(sys.stdout, 'buffer'):
     sys.stdout = _io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
-import glob, re, warnings
+import glob, re, warnings, os
 import numpy as np, pandas as pd, lightgbm as lgb
 from pathlib import Path
 warnings.filterwarnings("ignore")
 
-TEST_MONTH = "2026-04"
+TEST_MONTH = os.environ.get("TEST_MONTH", "2026-04").strip()
 DATA_DIR = Path("keirin_data")
 files = [f for f in sorted(glob.glob(str(DATA_DIR / "202[3456]_*.csv"))) if "sample" not in f]
 df_all = pd.concat([pd.read_csv(f, encoding="utf-8-sig") for f in files], ignore_index=True)
@@ -24,6 +24,12 @@ CLASS_MAP = {"S1":4,"S2":3,"A1":2,"A2":1,"B":0}
 STYLE_MAP  = {"逃":5,"捲":4,"両":3,"差":2,"追":1,"マ":0}
 df_all["player_key"]   = df_all["player_name"].astype(str)+"_"+df_all["term"].astype(str)
 df_all["rank_num"]     = pd.to_numeric(df_all["rank"], errors="coerce")
+# Use only fully settled races for both training labels and blind-test scoring.
+result_present = df_all["rank_num"].notna() & df_all["rank"].astype(str).str.strip().ne("")
+complete_races = df_all.groupby("race_id")["rank_num"].apply(lambda x: x.notna().all())
+df_all = df_all[df_all["race_id"].map(complete_races).fillna(False)].copy()
+if df_all.empty:
+    raise SystemExit("完全着順が揃ったレースがありません")
 df_all["class_num"]    = df_all["player_class"].map(CLASS_MAP).fillna(1)
 df_all["style_num"]    = df_all["running_style"].map(STYLE_MAP).fillna(2)
 df_all["race_score"]   = pd.to_numeric(df_all["race_score"], errors="coerce")
@@ -78,6 +84,8 @@ req = ["race_score","class_num","style_num","gear","score_rank","is_honmei",
 df_model = df_all.dropna(subset=req).copy()
 df_train = df_model[df_model["date"].str[:7] < TEST_MONTH]
 df_test  = df_model[df_model["date"].str[:7] == TEST_MONTH]
+if df_train.empty or df_test.empty:
+    raise SystemExit(f"訓練または検証データ不足: TEST_MONTH={TEST_MONTH}, train={len(df_train)}, test={len(df_test)}")
 val_months = sorted(df_train["date"].str[:7].unique())[-3:]
 df_tr  = df_train[~df_train["date"].str[:7].isin(val_months)]
 df_val = df_train[ df_train["date"].str[:7].isin(val_months)]
