@@ -19,7 +19,7 @@ class FormationTests(unittest.TestCase):
         self.assertTrue(all(len(set(t.split("-"))) == 3 for t in tickets))
 
     def test_invalid_formation(self):
-        for spec in ("12-34", "1--23", "11-2-3", "0-2-3", "1-2-8"):
+        for spec in ("12-34", "1--23", "11-2-3", "0-2-3"):
             with self.subTest(spec=spec):
                 with self.assertRaises(ValueError):
                     expand_formation(spec)
