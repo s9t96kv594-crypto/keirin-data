@@ -88,7 +88,7 @@ TOP_SCORE_THRESH = 95
 SCORE_GAP_THRESH = 2
 
 DATA_DIR = Path("keirin_data")
-files = [f for f in sorted(glob.glob(str(DATA_DIR / "202[3456]_*.csv"))) if "sample" not in f and "bak" not in f]
+files = [f for f in sorted(glob.glob(str(DATA_DIR / "202[23456]_*.csv"))) if "sample" not in f and "bak" not in f]
 df_all = pd.concat([pd.read_csv(f, encoding="utf-8-sig") for f in files], ignore_index=True)
 df_all, repaired_pref_rows = repair_prefecture_columns(df_all)
 print(f"総行数: {len(df_all):,}")
