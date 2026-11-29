@@ -134,7 +134,7 @@ for race_id, g in df_test.groupby("race_id"):
         rows.append({**meta, "pred_1st": pred_1, "pred_2nd": pred_2b, "pred_3rd": pick3([pred_1, pred_2b])})
 
 rp = pd.DataFrame(rows)
-filt = rp[(rp["top_score"]>=95) & (rp["score_gap"]>=2) & (rp["n_players"]==7)].copy()
+filt = rp[(rp["top_score"]>=95) & (rp["score_gap"]>=2) & (rp["n_players"]==7) & rp["san_payout"].notna() & rp["san_combo"].notna()].copy()
 
 def is_hit(row):
     combo = str(row["san_combo"]) if pd.notna(row["san_combo"]) else ""
