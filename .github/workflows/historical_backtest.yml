@@ -1,0 +1,54 @@
+name: Historical blind backtests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/blind_test_v2.py'
+      - '.github/workflows/historical_backtest.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        month:
+          - '2025-06'
+          - '2025-12'
+          - '2026-04'
+          - '2026-07'
+          - '2026-10'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install model dependencies
+        run: python -m pip install --upgrade pip numpy pandas lightgbm
+
+      - name: Run chronological blind test
+        env:
+          TEST_MONTH: ${{ matrix.month }}
+        run: |
+          set -o pipefail
+          python scripts/blind_test_v2.py 2>&1 | tee "backtest_${TEST_MONTH}.log"
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blind-backtest-${{ matrix.month }}
+          path: backtest_${{ matrix.month }}.log
+          if-no-files-found: warn
+          retention-days: 30
