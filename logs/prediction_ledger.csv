@@ -1,0 +1,1 @@
+forecast_id,created_at_jst,race_date,venue_slug,race_no,race_key,close_time_jst,model_id,model_version,model_type,forecast_status,tickets_json,odds_captured_at_jst,odds_source_url,odds_snapshot_json,stake_per_ticket_yen,total_stake_yen,rationale,input_fields_status,source_data_sha,duplicate_check_key
