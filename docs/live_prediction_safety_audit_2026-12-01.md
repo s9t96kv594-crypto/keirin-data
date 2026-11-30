@@ -60,3 +60,9 @@ Therefore this script was **not** run for live picks. Do not treat old Discord-s
 7. Validate walk-forward stability and calibration. Do not deploy the 100,000-yen bankroll until these checks pass.
 
 All activity remains paper-only.
+
+## Additional feature-provenance risk found during code inspection
+
+`scripts/add_stats_columns.py` retrieves `mark`, `mark_num`, `win_rate_4m`, `top2_rate_4m`, `top3_rate_4m`, `nige_4m`, and `maku_4m` from historical `racedetail` pages using `pageType=showResult`. The current CSV does not store a timestamp or immutable pre-race snapshot for those values. Until the archived page's behavior is verified to preserve the exact pre-race values, these columns have uncertain point-in-time provenance and may contain post-race or subsequently updated information. They are used by the current backtest feature list, so the seven-period results are reproducible baseline diagnostics but are **not yet certified as leakage-free**. The next backtest should either prove these fields are point-in-time safe or exclude them and compare results.
+
+A second methodological limitation: the combo learner's training candidates are generated using individual-model probabilities on the training rows themselves, while validation candidates use out-of-sample probabilities. This in-sample/out-of-sample distribution difference should be addressed with out-of-fold probabilities before the combo model is considered production-ready.
