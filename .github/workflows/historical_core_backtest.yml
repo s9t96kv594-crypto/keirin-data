@@ -1,0 +1,56 @@
+name: Historical core-feature diagnostic backtests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/blind_test_core.py'
+      - '.github/workflows/historical_core_backtest.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        month:
+          - '2024-06'
+          - '2024-12'
+          - '2025-06'
+          - '2025-12'
+          - '2026-04'
+          - '2026-07'
+          - '2026-08'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install model dependencies
+        run: python -m pip install --upgrade pip numpy pandas scikit-learn lightgbm
+
+      - name: Run core-feature chronological diagnostic
+        env:
+          TEST_MONTH: ${{ matrix.month }}
+        run: |
+          set -o pipefail
+          python scripts/blind_test_core.py 2>&1 | tee "core_backtest_${TEST_MONTH}.log"
+
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-backtest-${{ matrix.month }}
+          path: core_backtest_${{ matrix.month }}.log
+          if-no-files-found: warn
+          retention-days: 30
