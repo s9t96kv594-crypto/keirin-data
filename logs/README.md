@@ -19,4 +19,4 @@ These files are the canonical record for pre-race forecasts and result reconcili
 
 No prior race-level prediction ledger was present in the repository when this log was introduced on 2026-12-01. Therefore historical prediction counts and unresolved-result counts are **unknown**, not zero. Existing retrospective backtests are not imported as pre-race forecasts.
 
-`2026-12-01_race_queue.csv` is a one-time snapshot of the nine official venues and their listed race closing times at 08:23 JST. Its `unprocessed_no_forecast` state records that no valid dual-model forecast was fixed at that snapshot; it is not a losing result.
+`2026-12-01_race_queue.csv` is a one-time snapshot of nine official venues and 83 listed races at 08:23 JST. Its rows are now `closed_no_forecast_no_settlement`: no valid forecast or virtual bet was fixed before close, so result settlement is not applicable.\n\n`2026-12-02_race_queue.csv` is a one-time snapshot of eight official venues and 70 listed races at 08:20 JST. Rows start as `pending_no_forecast`; they must not be treated as model predictions or bets.
