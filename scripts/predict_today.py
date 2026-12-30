@@ -19,6 +19,7 @@ import pandas as pd
 import lightgbm as lgb
 from pathlib import Path
 from data_cleaning import repair_prefecture_columns
+from dual_strategy import high_payout_hunter, roi_master
 
 warnings.filterwarnings("ignore")
 
@@ -623,26 +624,32 @@ for race_id, g in df_today.groupby("race_id"):
     if not combo_rows: continue
     combo_df = pd.DataFrame(combo_rows)
     combo_df["combo_score"] = m_combo.predict_proba(combo_df[COMBO_FEATS].values)[:,1]
-    best = combo_df.nlargest(1, "combo_score").iloc[0]
-
     ct_val = g["close_time"].iloc[0] if "close_time" in g.columns else None
     if pd.isna(ct_val) or str(ct_val).strip() in ("", "nan"):
         ct_val = venue_close.get(g["venue_slug"].iloc[0], {}).get(race_no, "")
     close_time = str(ct_val) if ct_val else ""
 
-    # ---- レースサマリー生成 ----
-    summary = build_race_summary(g, int(best["b1"]), int(best["b2"]), int(best["b3"]))
-
-    pred_rows.append({
-        "race_id": race_id, "venue": g["venue_slug"].iloc[0],
-        "date": g["date"].iloc[0], "race_no": race_no,
-        "pred_1st": int(best["b1"]), "pred_2nd": int(best["b2"]), "pred_3rd": int(best["b3"]),
-        "combo_score": best["combo_score"],
-        "passes_threshold": bool(best["combo_score"] >= COMBO_THRESHOLD),
-        "top_score": top_score, "score_gap": score_gap,
-        "close_time": close_time,
-        "summary": summary,
-    })
+    # Two independent selection policies over the same scored candidate pool.
+    # AI1 is a transparent long-shot diversification heuristic; AI2 is the
+    # highest combo-score baseline. Neither is an odds-calibrated EV model yet.
+    selections = [
+        ("AI1_HIGH_PAYOUT", high_payout_hunter(combo_df, points=10)),
+        ("AI2_ROI_MASTER", roi_master(combo_df, points=10)),
+    ]
+    for model_id, selected in selections:
+        for _, pick in selected.iterrows():
+            summary = build_race_summary(g, int(pick["b1"]), int(pick["b2"]), int(pick["b3"]))
+            pred_rows.append({
+                "race_id": race_id, "venue": g["venue_slug"].iloc[0],
+                "date": g["date"].iloc[0], "race_no": race_no,
+                "model_id": model_id,
+                "pred_1st": int(pick["b1"]), "pred_2nd": int(pick["b2"]), "pred_3rd": int(pick["b3"]),
+                "combo_score": float(pick["combo_score"]),
+                "passes_threshold": bool(pick["combo_score"] >= COMBO_THRESHOLD),
+                "top_score": top_score, "score_gap": score_gap,
+                "close_time": close_time,
+                "summary": summary,
+            })
 
 n_high = sum(1 for r in pred_rows if r["passes_threshold"])
 print(f"予測レース数: {len(pred_rows)} (高信頼度★: {n_high})")
@@ -661,7 +668,7 @@ else:
         time_str = f"  締切:{ct}" if ct and str(ct) != "nan" else ""
         star = "★" if r["passes_threshold"] else "  "
         lines.append(
-            f"{star}:round_pushpin: **{r['venue']} {r['race_no']}R**{time_str}\n"
+            f"{star}:round_pushpin: **{r['venue']} {r['race_no']}R [{r.get('model_id','MODEL')}]**{time_str}\n"
             f"  予想: `{r['pred_1st']}-{r['pred_2nd']}-{r['pred_3rd']}`\n"
             f"  score:{r['top_score']:.0f} gap:{r['score_gap']:.1f}  (combo:{r['combo_score']:.4f})\n"
             + r.get("summary","")
